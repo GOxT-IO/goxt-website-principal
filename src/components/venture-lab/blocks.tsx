@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { segments, pillars, methodSteps, products, networkGroups, type Segment } from "@/lib/venture-lab";
+import { segments, pillars, methodSteps, ventures, phases, networkGroups, type Segment, type Venture } from "@/lib/venture-lab";
 import { CtaLink, Eyebrow, PageHero, Section, SectionHeading, FinalCta } from "./primitives";
 import MethodCycle from "./method-cycle";
 
@@ -86,40 +86,87 @@ export function MethodPreview() {
   );
 }
 
-// Los productos tienen su propia web e identidad: aquí solo se presentan y se enlazan.
-export function ProductsGrid() {
+function PhaseTrack({ venture }: { venture: Venture }) {
+  const steps = phases[venture.kind];
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex gap-1" aria-hidden>
+        {steps.map((st, i) => (
+          <span key={st} className={"h-1 w-7 rounded-full " + (i <= venture.phase ? "bg-foreground" : "bg-border")} />
+        ))}
+      </div>
+      <span className="text-sm text-muted-foreground">
+        {venture.kind === "startup" ? "Startup" : "Proyecto"} · {steps[venture.phase]}
+      </span>
+    </div>
+  );
+}
+
+// Cada proyecto tiene su propia web e identidad: aquí solo se presenta, se clasifica por fase y se enlaza.
+export function PortfolioList() {
   return (
     <div className="grid border-t border-border">
-      {products.map((p) => (
+      {ventures.map((v) => (
         <a
-          key={p.name}
-          href={p.href}
-          {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="group grid items-baseline gap-2 border-b border-border py-8 md:grid-cols-[1fr_1fr_1.6fr_auto] md:gap-8"
+          key={v.name}
+          href={v.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group grid items-start gap-3 border-b border-border py-8 md:grid-cols-[1fr_1.7fr_1fr_auto] md:gap-8"
         >
-          <span className="text-2xl font-medium tracking-tight">{p.name}</span>
-          <span className="text-sm text-muted-foreground">{p.category}</span>
-          <span className="text-muted-foreground">{p.text}</span>
+          <span className="flex flex-col gap-1">
+            <span className="text-2xl font-medium tracking-tight">{v.name}</span>
+            <span className="text-sm text-muted-foreground">{v.category}</span>
+          </span>
+          <span className="text-muted-foreground">{v.text}</span>
+          <PhaseTrack venture={v} />
           <span className="inline-flex items-center gap-1 text-[15px] font-medium">
             Visitar
             <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
         </a>
       ))}
+      <div className="grid gap-3 border-b border-border py-8 md:grid-cols-[1fr_1.7fr_1fr_auto] md:gap-8">
+        <span className="text-2xl font-medium tracking-tight text-muted-foreground">Y otros más</span>
+        <span className="text-muted-foreground">Nuevos proyectos que hoy están en fase de idea dentro del lab.</span>
+        <span />
+        <span aria-hidden className="invisible inline-flex items-center gap-1 text-[15px] font-medium max-md:hidden">
+          Visitar
+          <ArrowUpRight size={16} />
+        </span>
+      </div>
     </div>
   );
 }
 
-export function ProductsPreview() {
+export function PhaseLegend() {
+  return (
+    <div className="grid gap-8 md:grid-cols-2">
+      {(["startup", "proyecto"] as const).map((k) => (
+        <div key={k} className="flex flex-col gap-3">
+          <Eyebrow>{k === "startup" ? "Fases de una startup" : "Fases de un proyecto"}</Eyebrow>
+          <p className="text-lg">{phases[k].join(" → ")}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function PortfolioPreview() {
   return (
     <Section>
-      <SectionHeading
-        eyebrow="Ecosistema GOXT"
-        title="Productos que funcionan por sí solos"
-        lead="Cada producto tiene su propia marca y su propia web. Nacieron en el lab y son la prueba de que sabemos llevar una idea a un producto con clientes."
-      />
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="Portafolio"
+          title="Ideas que ya son producto"
+          lead="Startups y proyectos incubados en el lab, cada uno con su propia marca y su propia web. Algunos ya están en producción y otros avanzan fase a fase."
+        />
+        <CtaLink href="/portafolio" variant="secondary">
+          Ver el portafolio
+        </CtaLink>
+      </div>
       <div className="mt-14">
-        <ProductsGrid />
+        <PortfolioList />
       </div>
     </Section>
   );

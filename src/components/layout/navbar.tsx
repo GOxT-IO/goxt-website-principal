@@ -26,7 +26,7 @@ const navItems = [
   { title: "Empresas", href: "/empresas" },
   { title: "Emprendedores", href: "/emprendedores" },
   { title: "Método", href: "/metodo" },
-  { title: "Productos", href: "/productos" },
+  { title: "Portafolio", href: "/portafolio" },
   { title: "Red", href: "/red" },
 ];
 

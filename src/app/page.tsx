@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/venture-lab/page-shell";
 import HomeHero from "@/components/venture-lab/home-hero";
-import { Pillars, MethodPreview, ProductsPreview, OpenLabBanner } from "@/components/venture-lab/blocks";
+import { Pillars, MethodPreview, PortfolioPreview, OpenLabBanner } from "@/components/venture-lab/blocks";
 import { FinalCta } from "@/components/venture-lab/primitives";
 import { defaultOgImages } from "@/lib/metadata";
 
@@ -21,7 +21,7 @@ export default function Home() {
       <HomeHero />
       <Pillars />
       <MethodPreview />
-      <ProductsPreview />
+      <PortfolioPreview />
       <OpenLabBanner />
       <FinalCta />
     </PageShell>

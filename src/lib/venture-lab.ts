@@ -84,7 +84,7 @@ export const segments: Segment[] = [
     offer: [
       { name: "Venture building corporativo", detail: "Diagnóstico, validación, MVP y lanzamiento de nuevas líneas de negocio." },
       { name: "Desarrollo a medida", detail: "Plataformas, integraciones, automatización e IA aplicadas a tu operación." },
-      { name: "Plataformas GOXT", detail: "NETGROW, CARGO y BI listas para configurar en días, no meses." },
+      { name: "Soluciones del portafolio", detail: "NETGROW, CARGO o BI cuando calzan con tu desafío, listas para usar en días, no meses." },
       { name: "Intraemprendimiento", detail: "Programas Power Skills aplicados a los desafíos de tu propia empresa." },
     ],
     gains: [
@@ -176,56 +176,75 @@ export const methodSteps = [
   },
 ];
 
-export type Product = {
-  name: string;
-  price?: string;
-  category: string;
-  text: string;
-  features: string[];
-  href: string;
-  external?: boolean;
-  image?: string;
+// Portafolio: proyectos incubados en GOXT Venture Lab, clasificados por fase.
+// Cada uno tiene su propia web e identidad; sus precios, demos y registro viven allí.
+// Regla: sin cifras ni logos de terceros sin autorización.
+
+export type VentureKind = "startup" | "proyecto";
+
+export const phases: Record<VentureKind, string[]> = {
+  startup: ["Idea", "Validación", "MVP", "Tracción", "Escala"],
+  proyecto: ["Idea", "Diseño", "Piloto", "Implementación", "Operación"],
 };
 
-// Productos independientes: cada uno funciona y se vende por sí solo,
-// y forma parte del ecosistema GOXT Venture Lab.
-export const products: Product[] = [
+export type Venture = {
+  name: string;
+  kind: VentureKind;
+  phase: number; // índice en phases[kind]
+  category: string;
+  text: string;
+  url: string;
+};
+
+// Fases asignadas por GOXT a partir de lo que muestra cada web (27-nov-2026); Rodrigo las confirma.
+export const ventures: Venture[] = [
   {
     name: "NETGROW",
-    price: "UF 1,5 por usuario al mes · desde 3 usuarios, primer semestre UF 0,75",
-    category: "Crecimiento comercial",
-    text: "CRM para ordenar clientes, oportunidades y cotizaciones, con agente de IA integrado.",
-    features: ["Pipeline visual", "Cotizaciones en minutos", "Seguimiento automático", "Agente IA"],
-    href: "https://crm.goxt.io",
-    external: true,
-    image: "/assets/features/CRM.jpg",
+    kind: "startup",
+    phase: 3,
+    category: "CRM con IA",
+    text: "Reúne WhatsApp, correo, formularios y calendario en una sola ficha por persona para no perder oportunidades.",
+    url: "https://netgrow.goxt.io",
   },
   {
     name: "CARGO",
-    price: "UF 1,5 por usuario al mes · desde 3 usuarios, primer semestre UF 0,75",
-    category: "Transporte y logística",
-    text: "Software para dadores de carga: contratos de transporte, despachos y seguimiento en un solo lugar.",
-    features: ["Digitalización logística", "Control de contratos", "Seguimiento de despachos"],
-    href: "https://cargo.goxt.io",
-    external: true,
-    image: "/assets/features/Cargo.jpg",
+    kind: "startup",
+    phase: 3,
+    category: "Logística y transporte",
+    text: "Plataforma de gestión logística para dadores de carga: contratos de transporte, despachos y seguimiento.",
+    url: "https://cargo.goxt.io",
   },
   {
     name: "BI",
-    price: "UF 1,5 por usuario al mes · desde 3 usuarios, primer semestre UF 0,75",
+    kind: "startup",
+    phase: 2,
     category: "Inteligencia de negocio",
-    text: "Tableros e indicadores para decidir con datos de tu operación y tu área comercial.",
-    features: ["Tableros por área", "KPIs en tiempo real", "Datos conectados"],
-    href: "/diagnostico?service=Plataformas",
-    image: "/assets/features/BI.jpg",
+    text: "Todos tus datos en un solo lugar: tableros ejecutivos y reportes automáticos en tiempo real.",
+    url: "https://bi.goxt.io",
   },
   {
-    name: "Power Skills",
-    category: "Formación e innovación",
-    text: "Programas de innovación, emprendimiento y human skills para instituciones, empresas y personas.",
-    features: ["Programas académicos", "Bootcamps y talleres", "Demo Day"],
-    href: "/skills",
-    image: "/assets/Conferencia.jpg",
+    name: "Prohabla",
+    kind: "proyecto",
+    phase: 4,
+    category: "Empleabilidad · Costa Rica",
+    text: "Portal de empleo y ferias gratuitas que conectan a estudiantes y jóvenes profesionales con empresas.",
+    url: "https://prohabla.org",
+  },
+  {
+    name: "NODO OMCPL",
+    kind: "proyecto",
+    phase: 3,
+    category: "Innovación logística",
+    text: "Centro de innovación que conecta desafíos logísticos con soluciones para Latinoamérica.",
+    url: "https://nodoomcpl.org",
+  },
+  {
+    name: "Respira",
+    kind: "startup",
+    phase: 2,
+    category: "Bienestar",
+    text: "Terapias complementarias y bienestar para personas, colegios y empresas, presencial y online.",
+    url: "https://respira.soy",
   },
 ];
 
@@ -247,18 +266,3 @@ export const networkGroups = [
     text: "Más de 100 mentores y especialistas que acompañan a los equipos en cada etapa.",
   },
 ];
-
-// Precios de plataformas (decisión de Rodrigo, 16-nov-2026; precio normal UF 1,5). Mismo esquema
-// para NETGROW, CARGO y BI. Descuento de entrada desde 3 usuarios; con 1 o 2 usuarios, precio normal.
-export const platformPricing = {
-  base: "UF 1,5",
-  unit: "por usuario al mes",
-  firstYear: [
-    { period: "Meses 1 a 6", price: "UF 0,75", note: "50% de descuento de entrada" },
-    { period: "Meses 7 a 12", price: "UF 1,125", note: "25% de descuento" },
-    { period: "Desde el mes 13", price: "UF 1,5", note: "Precio normal" },
-  ],
-  commitment: "Desde 3 usuarios y con compromiso de 12 meses. Con 1 o 2 usuarios aplica el precio normal.",
-  annual: "Desde el segundo año, 20% de descuento pagando el año por adelantado.",
-  addOns: ["WhatsApp", "Agente IA", "Campañas", "Integración SII", "Onboarding"],
-};

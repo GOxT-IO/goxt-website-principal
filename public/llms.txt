@@ -6,17 +6,23 @@ Mensaje: Del desafío al resultado.
 
 ## Para quién
 - Instituciones (universidades, institutos, colegios, centros de innovación): programas de emprendimiento con reporte de impacto, Demo Day y laboratorios de innovación abierta. https://goxt.io/instituciones
-- Empresas: venture building corporativo, desarrollo a medida, plataformas GOXT e intraemprendimiento. https://goxt.io/empresas
+- Empresas: venture building corporativo, desarrollo a medida, soluciones del portafolio e intraemprendimiento. https://goxt.io/empresas
 - Emprendedores, profesionales y pymes: validación, incubación y MVP. https://goxt.io/emprendedores
 
 ## Método
-Descubrir, Validar, Construir, Lanzar y Escalar. https://goxt.io/metodo
+Descubrir, Validar e iterar, Construir, Lanzar y Escalar. https://goxt.io/metodo
 
-## Productos (independientes, parte del ecosistema GOXT Venture Lab)
-- NETGROW: CRM de crecimiento comercial con agente de IA. https://crm.goxt.io
-- CARGO: software de transporte y logística para dadores de carga. https://cargo.goxt.io
-- BI: tableros e inteligencia de negocio.
-- Power Skills: formación en innovación, emprendimiento y human skills. https://goxt.io/skills
+## Programas
+- Power Skills: programa de GOXT Venture Lab de innovación, emprendimiento y human skills. https://goxt.io/skills
+
+## Portafolio (startups y proyectos incubados, cada uno con su propia web)
+- NETGROW: CRM con IA. https://netgrow.goxt.io
+- CARGO: gestión logística para dadores de carga. https://cargo.goxt.io
+- BI: inteligencia de negocio. https://bi.goxt.io
+- Prohabla: portal de empleo y ferias para jóvenes en Costa Rica. https://prohabla.org
+- NODO OMCPL: centro de innovación logística. https://nodoomcpl.org
+- Respira: bienestar y terapias complementarias. https://respira.soy
+Más: https://goxt.io/portafolio
 
 ## Contacto
 - Web: https://goxt.io

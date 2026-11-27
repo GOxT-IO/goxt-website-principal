@@ -48,17 +48,18 @@ const footerSections = [
       { title: "Empresas", href: "/empresas" },
       { title: "Emprendedores", href: "/emprendedores" },
       { title: "Cómo trabajamos", href: "/metodo" },
+      { title: "Power Skills", href: "/skills" },
       { title: "Red y aliados", href: "/red" },
+      { title: "Blog", href: "/blog" },
     ],
   },
   {
-    title: "Productos",
+    title: "Portafolio",
     links: [
-      { title: "NETGROW", href: "https://crm.goxt.io" },
+      { title: "NETGROW", href: "https://netgrow.goxt.io" },
       { title: "CARGO", href: "https://cargo.goxt.io" },
-      { title: "Power Skills", href: "/skills" },
-      { title: "Planes", href: "/planes" },
-      { title: "Blog", href: "/blog" },
+      { title: "BI", href: "https://bi.goxt.io" },
+      { title: "Ver todo", href: "/portafolio" },
     ],
   },
   {
@@ -159,11 +160,6 @@ const Footer = () => {
                   <li>
                     <a href="/diagnostico" className="text-sm font-normal text-muted-foreground hover:text-foreground">
                       Escríbenos
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/cargas" className="text-sm font-normal text-muted-foreground hover:text-foreground">
-                      Cargas
                     </a>
                   </li>
                 </ul>
