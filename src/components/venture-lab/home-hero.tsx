@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { BRAND } from "@/lib/venture-lab";
 import { CtaLink } from "./primitives";
 import { SegmentSelector } from "./blocks";
+import { HeroGraphic } from "./illustrations";
 
 export default function HomeHero() {
   return (
@@ -22,18 +22,13 @@ export default function HomeHero() {
           </div>
         </div>
         <figure className="mt-16 md:mt-24">
-          <div className="relative aspect-[16/10] md:aspect-[21/9] overflow-hidden rounded-3xl bg-muted">
-            <Image
-              src="/assets/vl/promesa.jpg"
-              alt="Muchas líneas que convergen en un solo punto"
-              fill
-              priority
-              sizes="(min-width: 1152px) 1152px, 100vw"
-              className="object-cover"
-            />
+          <div className="overflow-x-auto rounded-3xl bg-noche">
+            <div className="min-w-[720px] px-4 py-6 md:px-8 md:py-10">
+              <HeroGraphic />
+            </div>
           </div>
           <figcaption className="mt-4 text-sm text-muted-foreground">
-            Muchos caminos posibles, un resultado. Así trabajamos cada desafío.
+            Distintos desafíos, un mismo método y resultados que se pueden medir.
           </figcaption>
         </figure>
         <div className="mt-24 md:mt-32">

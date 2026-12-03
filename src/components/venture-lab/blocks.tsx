@@ -3,11 +3,12 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { segments, pillars, methodSteps, ventures, phases, networkGroups, type Segment, type Venture } from "@/lib/venture-lab";
 import { CtaLink, Eyebrow, PageHero, Section, SectionHeading, FinalCta } from "./primitives";
 import MethodCycle from "./method-cycle";
+import { KpiGraphic, NetworkGraphic, NetworkLegend, PhasesGraphic, ProgramGraphic } from "./illustrations";
 
-const segmentImages: Record<Segment["slug"], string> = {
-  instituciones: "/assets/vl/instituciones.jpg",
-  empresas: "/assets/vl/empresas.jpg",
-  emprendedores: "/assets/vl/emprendedores.jpg",
+const segmentGraphics: Record<Segment["slug"], () => React.ReactElement> = {
+  instituciones: ProgramGraphic,
+  empresas: KpiGraphic,
+  emprendedores: PhasesGraphic,
 };
 
 export function SegmentSelector({ title = "¿Desde dónde partes?" }: { title?: string }) {
@@ -17,14 +18,11 @@ export function SegmentSelector({ title = "¿Desde dónde partes?" }: { title?: 
       <div className="grid gap-6 md:grid-cols-3">
         {segments.map((s) => (
           <a key={s.slug} href={`/${s.slug}`} className="group flex flex-col gap-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-              <Image
-                src={segmentImages[s.slug]}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 33vw, 100vw"
-                className="object-cover transition duration-700 group-hover:scale-[1.04]"
-              />
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-muted transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_24px_60px_-30px_rgba(1,22,39,0.35)]">
+              {(() => {
+                const G = segmentGraphics[s.slug];
+                return <G />;
+              })()}
             </div>
             <div className="flex flex-col gap-2">
               <span className="text-2xl font-medium tracking-tight">{s.selector}</span>
@@ -43,7 +41,7 @@ export function SegmentSelector({ title = "¿Desde dónde partes?" }: { title?: 
 
 export function Pillars() {
   return (
-    <section className="bg-[#0d0d0d] text-white">
+    <section className="bg-noche text-white">
       <div className="mx-auto max-w-6xl px-5 md:px-8 py-24 md:py-36">
         <div className="flex max-w-3xl flex-col gap-4">
           <p className="text-sm text-white/55">Por qué GOXT Venture Lab</p>
@@ -114,7 +112,7 @@ function PhaseTrack({ venture, dark = false }: { venture: Venture; dark?: boolea
             key={st}
             className={
               "h-1 w-7 rounded-full " +
-              (i <= venture.phase ? (dark ? "bg-white" : "bg-foreground") : dark ? "bg-white/20" : "bg-border")
+              (i <= venture.phase ? "bg-cian" : dark ? "bg-white/20" : "bg-border")
             }
           />
         ))}
@@ -148,7 +146,7 @@ export function PortfolioList() {
                 className="object-cover object-left-top transition duration-700 group-hover:scale-[1.03]"
               />
             ) : (
-              <div className="flex h-full items-end bg-[#0d0d0d] p-6">
+              <div className="flex h-full items-end bg-noche p-6">
                 <span className="text-4xl font-medium tracking-[-0.03em] text-white">{v.name}</span>
               </div>
             )}
@@ -213,8 +211,11 @@ export function OpenLabBanner() {
   return (
     <Section>
       <div className="grid overflow-hidden rounded-3xl bg-muted md:grid-cols-2">
-        <div className="relative min-h-72 md:min-h-full">
-          <Image src="/assets/vl/red.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <div className="flex flex-col justify-between gap-4 bg-noche p-6 md:p-10">
+          <div className="aspect-[4/3] w-full">
+            <NetworkGraphic dark />
+          </div>
+          <NetworkLegend dark />
         </div>
         <div className="flex flex-col gap-5 p-8 md:p-14">
           <Eyebrow>Lanzamiento 2027</Eyebrow>
@@ -287,8 +288,13 @@ export function SegmentPage({ segment }: { segment: Segment }) {
       </PageHero>
 
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="relative aspect-[21/9] overflow-hidden rounded-3xl bg-muted">
-          <Image src={segmentImages[segment.slug]} alt="" fill priority sizes="100vw" className="object-cover" />
+        <div className="flex aspect-[16/9] md:aspect-[21/9] items-center justify-center overflow-hidden rounded-3xl border border-border bg-muted p-4">
+          <div className="h-full aspect-[4/3]">
+            {(() => {
+              const G = segmentGraphics[segment.slug];
+              return <G />;
+            })()}
+          </div>
         </div>
       </div>
 

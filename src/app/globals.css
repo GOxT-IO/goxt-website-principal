@@ -57,21 +57,21 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0d0d0d;
+  --foreground: #0b1724;
   --card: #ffffff;
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #0d0d0d;
+  --primary: #011627;
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: #f4f4f4;
+  --secondary: #f2f5f7;
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: #f4f4f4;
-  --muted-foreground: #6b6b6b;
-  --accent: #f4f4f4;
+  --muted: #f2f5f7;
+  --muted-foreground: #5b6774;
+  --accent: #f2f5f7;
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e8e8e8;
+  --border: #e2e8ed;
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.87 0 0);
@@ -80,10 +80,10 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --papel-1: #f4f4f4;
+  --papel-1: #f2f5f7;
   --papel-2: #ebebeb;
   --papel-3: #dcdcdc;
-  --tinta: #0d0d0d;
+  --tinta: #011627;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -95,19 +95,19 @@
 }
 
 .dark {
-  --background: #0b0b0b;
+  --background: #011627;
   --foreground: oklch(0.985 0 0);
-  --card: #141414;
+  --card: #06233a;
   --card-foreground: oklch(0.985 0 0);
-  --popover: #141414;
+  --popover: #06233a;
   --popover-foreground: oklch(0.985 0 0);
-  --primary: #f5f5f5;
-  --primary-foreground: #0b0b0b;
-  --secondary: #1c1c1c;
+  --primary: #00b5d8;
+  --primary-foreground: #011627;
+  --secondary: #0a2a44;
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: #1c1c1c;
+  --muted: #0a2a44;
   --muted-foreground: oklch(0.708 0 0);
-  --accent: #1c1c1c;
+  --accent: #0a2a44;
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
@@ -339,5 +339,20 @@
 @keyframes cycle-flow {
   to {
     stroke-dashoffset: -24;
+  }
+}
+
+/* Flujo animado en las gráficas de datos (se detiene si la persona prefiere menos movimiento) */
+@keyframes vl-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+.vl-flow {
+  animation: vl-flow 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-flow {
+    animation: none;
   }
 }
