@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -114,13 +115,21 @@ export function FinalCta({
   label?: string;
 }) {
   return (
-    <section className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 md:px-8 py-24 md:py-36">
-        <h2 className="max-w-3xl text-4xl md:text-[56px] md:leading-[1.05] font-medium tracking-[-0.03em] text-balance">
-          {title}
-        </h2>
-        <p className="max-w-xl text-lg text-muted-foreground">{lead}</p>
-        <CtaLink href={href}>{label}</CtaLink>
+    <section className="py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="relative overflow-hidden rounded-3xl bg-[#0d0d0d] text-white">
+          <Image src="/assets/vl/portada.jpg" alt="" fill sizes="100vw" className="object-cover opacity-55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-transparent" />
+          <div className="relative flex max-w-2xl flex-col items-start gap-6 px-8 py-20 md:px-16 md:py-28">
+            <h2 className="text-4xl md:text-[56px] md:leading-[1.05] font-medium tracking-[-0.03em] text-balance">
+              {title}
+            </h2>
+            <p className="text-lg text-white/75">{lead}</p>
+            <CtaLink href={href} variant="light">
+              {label}
+            </CtaLink>
+          </div>
+        </div>
       </div>
     </section>
   );

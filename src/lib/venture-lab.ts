@@ -194,6 +194,7 @@ export type Venture = {
   category: string;
   text: string;
   url: string;
+  image?: string; // captura real del producto; sin imagen se muestra solo el nombre
 };
 
 // Fases asignadas por GOXT a partir de lo que muestra cada web (27-nov-2026); Rodrigo las confirma.
@@ -205,6 +206,7 @@ export const ventures: Venture[] = [
     category: "CRM con IA",
     text: "Reúne WhatsApp, correo, formularios y calendario en una sola ficha por persona para no perder oportunidades.",
     url: "https://netgrow.goxt.io",
+    image: "/assets/vl/netgrow.jpg",
   },
   {
     name: "CARGO",
@@ -213,6 +215,7 @@ export const ventures: Venture[] = [
     category: "Logística y transporte",
     text: "Plataforma de gestión logística para dadores de carga: contratos de transporte, despachos y seguimiento.",
     url: "https://cargo.goxt.io",
+    image: "/assets/vl/cargo.jpg",
   },
   {
     name: "BI",
