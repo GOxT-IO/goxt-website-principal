@@ -233,6 +233,7 @@ export const ventures: Venture[] = [
     category: "Empleabilidad · Costa Rica",
     text: "Portal de empleo y ferias gratuitas que conectan a estudiantes y jóvenes profesionales con empresas.",
     url: "https://prohabla.org",
+    image: "/assets/vl/prohabla.jpg",
   },
   {
     name: "NODO OMCPL",
