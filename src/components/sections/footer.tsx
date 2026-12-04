@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
+import { NewsletterForm } from "@/components/venture-lab/newsletter-form";
 
 const FacebookIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -76,6 +77,13 @@ const Footer = () => {
     <footer className="border-t border-border py-10">
       <div className="max-w-6xl px-5 md:px-8 mx-auto">
         <div className="flex flex-col gap-6 sm:gap-12">
+          <div className="grid gap-6 rounded-3xl bg-noche p-8 text-white md:grid-cols-2 md:items-center md:p-12">
+            <div className="flex flex-col gap-2">
+              <p className="text-2xl font-medium tracking-[-0.02em] md:text-3xl">Newsletter del Venture Lab</p>
+              <p className="text-white/70">Desafíos reales, aprendizajes de los proyectos y convocatorias abiertas, una vez al mes.</p>
+            </div>
+            <NewsletterForm dark />
+          </div>
           <div className="py-12 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 lg:grid-cols-12 gap-x-8 gap-y-10 ">
 
             {/* Logo + tagline + redes */}
@@ -103,16 +111,16 @@ const Footer = () => {
                   GOXT Venture Lab. Del desafío al resultado: consultoría, desarrollo tecnológico, formación y redes en un solo equipo.
                 </p>
                 <div className="flex items-center gap-4">
-                  <a href="https://www.facebook.com/people/GOXT/61587279490575/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
+                  <a href="https://www.facebook.com/people/GOXT/61587279490575/" aria-label="Facebook de GOXT" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
                     <FacebookIcon />
                   </a>
-                  <a href="https://www.linkedin.com/company/goxt/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
+                  <a href="https://www.linkedin.com/company/goxt/" aria-label="LinkedIn de GOXT" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
                     <LinkedinIcon />
                   </a>
-                  <a href="https://www.instagram.com/goxt_innovacion/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
+                  <a href="https://www.instagram.com/goxt_innovacion/" aria-label="Instagram de GOXT" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
                     <InstagramIcon />
                   </a>
-                  <a href="https://wa.me/56929184887" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
+                  <a href="https://wa.me/56929184887" aria-label="WhatsApp de GOXT" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
                     <WhatsAppIcon />
                   </a>
                 </div>
@@ -153,7 +161,7 @@ const Footer = () => {
                     </a>
                   </li>
                   <li>
-                    <a href="https://wa.me/56929184887" target="_blank" rel="noopener noreferrer" className="text-sm font-normal text-muted-foreground hover:text-foreground">
+                    <a href="https://wa.me/56929184887" aria-label="WhatsApp de GOXT" target="_blank" rel="noopener noreferrer" className="text-sm font-normal text-muted-foreground hover:text-foreground">
                       +56 9 2918 4887
                     </a>
                   </li>

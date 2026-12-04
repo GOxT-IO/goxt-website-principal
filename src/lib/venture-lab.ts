@@ -224,6 +224,7 @@ export const ventures: Venture[] = [
     category: "Inteligencia de negocio",
     text: "Todos tus datos en un solo lugar: tableros ejecutivos y reportes automáticos en tiempo real.",
     url: "https://bi.goxt.io",
+    image: "/assets/vl/bi.jpg",
   },
   {
     name: "Prohabla",
