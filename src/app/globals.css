@@ -351,8 +351,17 @@
 .vl-flow {
   animation: vl-flow 2.4s linear infinite;
 }
+@keyframes vl-flow-rev {
+  to {
+    stroke-dashoffset: 32;
+  }
+}
+.vl-flow-rev {
+  animation: vl-flow-rev 2.4s linear infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .vl-flow {
+  .vl-flow,
+  .vl-flow-rev {
     animation: none;
   }
 }

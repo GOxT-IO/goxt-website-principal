@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { segments, pillars, methodSteps, ventures, phases, networkGroups, type Segment, type Venture } from "@/lib/venture-lab";
+import { segments, pillars, methodSteps, ventures, collaborations, phases, networkGroups, type Segment, type Venture } from "@/lib/venture-lab";
 import { CtaLink, Eyebrow, PageHero, Section, SectionHeading, FinalCta } from "./primitives";
 import MethodCycle from "./method-cycle";
 import { KpiGraphic, NetworkGraphic, NetworkLegend, PhasesGraphic, ProgramGraphic } from "./illustrations";
@@ -125,6 +125,8 @@ function PhaseTrack({ venture, dark = false }: { venture: Venture; dark?: boolea
 }
 
 // Cada proyecto tiene su propia web e identidad: aquí se presenta, se clasifica por fase y se enlaza.
+const domain = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
 export function PortfolioList() {
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -146,8 +148,16 @@ export function PortfolioList() {
                 className="object-cover object-left-top transition duration-700 group-hover:scale-[1.03]"
               />
             ) : (
-              <div className="flex h-full items-end bg-noche p-6">
-                <span className="text-4xl font-medium tracking-[-0.03em] text-white">{v.name}</span>
+              <div className="flex h-full flex-col bg-noche">
+                <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
+                  <span className="h-2 w-2 rounded-full bg-white/25" />
+                  <span className="h-2 w-2 rounded-full bg-white/25" />
+                  <span className="h-2 w-2 rounded-full bg-white/25" />
+                  <span className="ml-3 truncate rounded-full bg-white/10 px-3 py-0.5 text-xs text-white/70">{domain(v.url)}</span>
+                </div>
+                <div className="flex flex-1 items-end p-6">
+                  <span className="text-4xl font-medium tracking-[-0.03em] text-white">{v.name}</span>
+                </div>
               </div>
             )}
           </div>
@@ -160,13 +170,33 @@ export function PortfolioList() {
               <ArrowUpRight size={18} className="mt-1 shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </div>
             <p className="text-muted-foreground">{v.text}</p>
+            <span className="text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(v.url)}</span>
             <div className="mt-auto pt-2">
               <PhaseTrack venture={v} />
             </div>
           </div>
         </a>
       ))}
-      <div className="flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 lg:col-span-3">
+      {collaborations.map((c) => (
+        <a
+          key={c.name}
+          href={c.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-noche p-6 text-white transition duration-300 hover:-translate-y-1 sm:col-span-2 md:p-8"
+          style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)", backgroundSize: "20px 20px" }}
+        >
+          <div className="flex items-start justify-between gap-4">
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-ambar">Colaboramos en el mundo</span>
+            <ArrowUpRight size={18} className="shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </div>
+          <span className="text-4xl font-medium tracking-[-0.03em]">{c.name}</span>
+          <span className="text-sm text-white/60">{c.category}</span>
+          <p className="max-w-xl text-white/80">{c.text}</p>
+          <span className="mt-auto text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(c.url)}</span>
+        </a>
+      ))}
+      <div className="flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 lg:col-span-1">
         <span className="text-xl font-medium tracking-tight">Y otros más en fase de idea</span>
         <span className="text-muted-foreground">Nuevos proyectos que hoy se están gestando dentro del lab.</span>
       </div>

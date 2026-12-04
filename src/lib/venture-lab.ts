@@ -251,6 +251,16 @@ export const ventures: Venture[] = [
   },
 ];
 
+// Colaboraciones internacionales (no son ventures incubados).
+export const collaborations = [
+  {
+    name: "WPLO",
+    category: "Colaboración global · Logística preventiva",
+    text: "Observatorio Mundial de Logística Preventiva: monitorea eventos en el mundo y alerta cuando pueden afectar puertos, aeropuertos y ciudades de los que depende una operación.",
+    url: "https://wplo.org",
+  },
+];
+
 export const networkGroups = [
   {
     title: "Universidades e institutos",
