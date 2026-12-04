@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const BASE              = process.env.CRM_API_URL              ?? "https://api-crm.goxt.io";
 const TOKEN             = process.env.CRM_WIDGET_TOKEN          ?? "";
-const DIAGNOSTICO_FLOW_ID = Number(process.env.CRM_DIAGNOSTICO_FLOW_ID ?? "0");
+const DIAGNOSTICO_FLOW_ID = Number(process.env.CRM_DIAGNOSTICO_FLOW_ID ?? "56");
 
 const authHeaders = () => ({
   "Content-Type": "application/json",
