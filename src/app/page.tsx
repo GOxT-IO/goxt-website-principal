@@ -8,7 +8,7 @@ import { defaultOgImages } from "@/lib/metadata";
 
 const title = "GOXT Venture Lab | Del desafío al resultado";
 const description =
-  "Venture lab para instituciones, empresas y emprendedores: diagnosticamos, construimos la tecnología y te conectamos con la red para lograr resultados.";
+  "Innovación y emprendimiento para instituciones, empresas y emprendedores: diagnosticamos, construimos la tecnología y te conectamos con la red.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

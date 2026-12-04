@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 import { NewsletterForm } from "@/components/venture-lab/newsletter-form";
+import { Brand } from "@/components/venture-lab/brand";
 
 const FacebookIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -89,26 +90,26 @@ const Footer = () => {
             {/* Logo + tagline + redes */}
             <div className="col-span-full lg:col-span-4">
               <div className="flex flex-col gap-6 ">
-                <Link href="/" className="relative block w-30">
+                <Link href="/" className="relative block w-[224px]">
                   <Image
-                    src="/assets/logo_goxt.png"
+                    src="/assets/brand/goxt-venture-lab-horizontal-negro.svg"
                     alt="GOXT Venture Lab"
-                    width={120}
-                    height={40}
+                    width={224}
+                    height={30}
                     className="dark:opacity-0 transition-opacity duration-300"
-                    style={{ width: "120px", height: "40px" }}
+                    style={{ width: "224px", height: "30px" }}
                   />
                   <Image
-                    src="/assets/logo_goxt_blanco.png"
+                    src="/assets/brand/goxt-venture-lab-horizontal-blanco.svg"
                     alt="GOXT Venture Lab"
-                    width={120}
-                    height={40}
+                    width={224}
+                    height={30}
                     className="absolute inset-0 opacity-0 dark:opacity-100 transition-opacity duration-300"
-                    style={{ width: "120px", height: "40px" }}
+                    style={{ width: "224px", height: "30px" }}
                   />
                 </Link>
                 <p className="text-sm font-normal text-muted-foreground">
-                  GOXT Venture Lab. Del desafío al resultado: consultoría, desarrollo tecnológico, formación y redes en un solo equipo.
+                  <Brand />. Del desafío al resultado: consultoría, desarrollo tecnológico, formación y redes en un solo equipo.
                 </p>
                 <div className="flex items-center gap-4">
                   <a href="https://www.facebook.com/people/GOXT/61587279490575/" aria-label="Facebook de GOXT" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
@@ -179,7 +180,7 @@ const Footer = () => {
           <Separator orientation="horizontal" />
 
           <p className="text-sm font-normal text-muted-foreground text-center ">
-            © 2026 GOxT SpA · GOXT Venture Lab. Todos los derechos reservados.
+            © 2026 GOxT SpA · <Brand />. Todos los derechos reservados.
           </p>
         </div>
       </div>

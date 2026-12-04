@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "next-themes";
+import { Brand } from "@/components/venture-lab/brand";
 
 const navItems = [
   { title: "Instituciones", href: "/instituciones" },
@@ -128,23 +129,23 @@ export default function Navbar() {
     >
       <div className="w-full max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between gap-6">
         {/* Logo */}
-        <Link href="/" className="relative block w-24">
+        <Link href="/" className="relative block w-[194px]">
           <Image
-            src="/assets/logo_goxt.png"
+            src="/assets/brand/goxt-venture-lab-horizontal-negro.svg"
             alt="GOXT Venture Lab"
-            width={96}
-            height={32}
+            width={194}
+            height={26}
             className="dark:opacity-0 transition-opacity duration-300"
-            style={{ width: "96px", height: "32px" }}
+            style={{ width: "194px", height: "26px" }}
             priority
           />
           <Image
-            src="/assets/logo_goxt_blanco.png"
+            src="/assets/brand/goxt-venture-lab-horizontal-blanco.svg"
             alt="GOXT Venture Lab"
-            width={96}
-            height={32}
+            width={194}
+            height={26}
             className="absolute inset-0 opacity-0 dark:opacity-100 transition-opacity duration-300"
-            style={{ width: "96px", height: "32px" }}
+            style={{ width: "194px", height: "26px" }}
             priority
           />
         </Link>
@@ -184,22 +185,22 @@ export default function Navbar() {
                 className="w-full sm:w-96 p-0 border-l-0"
               >
                 <div className="flex items-center justify-between p-6">
-                  <Link href="/" className="relative block w-27.5">
+                  <Link href="/" className="relative block w-[209px]">
                     <Image
-                      src="/assets/logo_goxt.png"
+                      src="/assets/brand/goxt-venture-lab-horizontal-negro.svg"
                       alt="GOXT Venture Lab"
-                      width={110}
-                      height={36}
+                      width={209}
+                      height={28}
                       className="dark:opacity-0 transition-opacity duration-300"
-                      style={{ width: "110px", height: "36px" }}
+                      style={{ width: "209px", height: "28px" }}
                     />
                     <Image
-                      src="/assets/logo_goxt_blanco.png"
+                      src="/assets/brand/goxt-venture-lab-horizontal-blanco.svg"
                       alt="GOXT Venture Lab"
-                      width={110}
-                      height={36}
+                      width={209}
+                      height={28}
                       className="absolute inset-0 opacity-0 dark:opacity-100 transition-opacity duration-300"
-                      style={{ width: "110px", height: "36px" }}
+                      style={{ width: "209px", height: "28px" }}
                     />
                   </Link>
                   <SheetClose>
@@ -231,7 +232,7 @@ export default function Navbar() {
                     <DemoButton />
                   </div>
                   <p className="text-sm text-muted-foreground mt-auto">
-                    © 2026 GOXT Venture Lab
+                    © 2026 <Brand />
                   </p>
                 </div>
               </SheetContent>

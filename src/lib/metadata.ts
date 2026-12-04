@@ -1,8 +1,8 @@
 export const defaultOgImage = {
-  url: "/assets/favicon-source.png",
-  width: 1024,
-  height: 1024,
-  alt: "GOxT",
+  url: "/assets/og-goxt-venture-lab.png",
+  width: 1200,
+  height: 630,
+  alt: "GOXT Venture Lab · Del desafío al resultado",
 };
 
 export const defaultOgImages = [defaultOgImage];

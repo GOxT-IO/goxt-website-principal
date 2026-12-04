@@ -21,7 +21,7 @@ const PhoneInput = dynamic(
   },
 );
 
-const CALENDAR_URL = "https://calendar.app.google/1nbeEzv7YSstAzQL8";
+const CALENDAR_URL = "https://calendar.app.google/czmqWEWSdsDPGv9VA";
 
 const schema = z.object({
   name:     z.string().min(2, "Nombre requerido"),

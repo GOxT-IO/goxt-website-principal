@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultOgImages } from "@/lib/metadata";
 import PageShell from "@/components/venture-lab/page-shell";
 import { NetworkGrid } from "@/components/venture-lab/blocks";
 import { CtaLink, FinalCta, PageHero, Section } from "@/components/venture-lab/primitives";
@@ -9,7 +10,7 @@ const description =
 export const metadata: Metadata = {
   title: "Red y aliados",
   description,
-  openGraph: { title: "Red y aliados | GOXT Venture Lab", description, url: "https://goxt.io/red" },
+  openGraph: { title: "Red y aliados | GOXT Venture Lab", description, url: "https://goxt.io/red", images: defaultOgImages },
 };
 
 export default function RedPage() {
