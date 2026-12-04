@@ -241,6 +241,7 @@ export const ventures: Venture[] = [
     category: "Innovación logística",
     text: "Centro de innovación que conecta desafíos logísticos con soluciones para Latinoamérica.",
     url: "https://nodoomcpl.org",
+    image: "/assets/vl/nodo.jpg",
   },
   {
     name: "Respira",
