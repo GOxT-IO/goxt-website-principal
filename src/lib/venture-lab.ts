@@ -250,6 +250,15 @@ export const ventures: Venture[] = [
     text: "Terapias complementarias y bienestar para personas, colegios y empresas, presencial y online.",
     url: "https://respira.soy",
   },
+  {
+    name: "ContaFácil",
+    kind: "startup",
+    phase: 2,
+    category: "Contabilidad y control de gestión",
+    text: "Contabilidad, facturación SII, tesorería y control de gestión en un solo lugar, con un asistente que propone y una persona que aprueba.",
+    url: "",
+    image: "/assets/vl/contafacil.jpg",
+  },
 ];
 
 // Colaboraciones internacionales (no son ventures incubados).

@@ -133,7 +133,7 @@ export function PortfolioList() {
       {ventures.map((v) => (
         <a
           key={v.name}
-          href={v.url}
+          href={v.url || undefined}
           target="_blank"
           rel="noopener noreferrer"
           className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)]"
@@ -167,10 +167,14 @@ export function PortfolioList() {
                 <span className="text-xl font-medium tracking-tight">{v.name}</span>
                 <span className="text-sm text-muted-foreground">{v.category}</span>
               </div>
-              <ArrowUpRight size={18} className="mt-1 shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              {v.url && <ArrowUpRight size={18} className="mt-1 shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}
             </div>
             <p className="text-muted-foreground">{v.text}</p>
-            <span className="text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(v.url)}</span>
+            {v.url ? (
+              <span className="text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(v.url)}</span>
+            ) : (
+              <span className="text-sm text-muted-foreground">Web en preparación</span>
+            )}
             <div className="mt-auto pt-2">
               <PhaseTrack venture={v} />
             </div>
@@ -196,7 +200,7 @@ export function PortfolioList() {
           <span className="mt-auto text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(c.url)}</span>
         </a>
       ))}
-      <div className="flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 lg:col-span-1">
+      <div className="flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 lg:col-span-3">
         <span className="text-xl font-medium tracking-tight">Y otros más en fase de idea</span>
         <span className="text-muted-foreground">Nuevos proyectos que hoy se están gestando dentro del lab.</span>
       </div>
