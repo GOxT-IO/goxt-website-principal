@@ -20,9 +20,9 @@ export default function Home() {
   return (
     <PageShell>
       <HomeHero />
+      <PortfolioPreview />
       <Pillars />
       <MethodPreview />
-      <PortfolioPreview />
       <OpenLabBanner />
       <BlogPreview />
       <FinalCta />
