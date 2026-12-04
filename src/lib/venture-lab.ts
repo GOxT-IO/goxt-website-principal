@@ -272,15 +272,6 @@ export const ventures: Venture[] = [
     url: "",
     image: "/assets/vl/radar.jpg",
   },
-  {
-    name: "Espacio Violeta",
-    kind: "proyecto",
-    phase: 2,
-    category: "Bienestar · Talca",
-    text: "Centro de medicina complementaria con sesiones, cursos y programas de autocuidado para personas, comunidades e instituciones.",
-    url: "https://espaciovioleta.cl",
-    image: "/assets/vl/espacio-violeta.jpg",
-  },
 ];
 
 // Instituciones donde ya ejecutamos programas de emprendimiento (Rodrigo autorizó nombrarlas el 4-dic-2026).
