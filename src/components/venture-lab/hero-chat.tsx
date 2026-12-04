@@ -5,10 +5,38 @@ import { ArrowUp, Sparkles } from "lucide-react";
 
 // Caja de chat tipo asistente: abre el widget de IA de NETGROW ("Agente Web GOXT")
 // y le envía lo que escribió la persona, para orientarla de inmediato.
-const suggestions = [
-  "Quiero un programa de emprendimiento para mi institución",
-  "Mi empresa necesita vender más o ser más eficiente",
-  "Tengo una idea y quiero validarla",
+type Profile = { key: string; label: string; prefix: string; options: string[] };
+
+const profiles: Profile[] = [
+  {
+    key: "institucion",
+    label: "Institución",
+    prefix: "Represento a una institución educativa y quiero",
+    options: [
+      "un programa de emprendimiento para estudiantes",
+      "incubar los mejores proyectos",
+      "organizar un Demo Day",
+      "un laboratorio de innovación abierta con empresas",
+    ],
+  },
+  {
+    key: "empresa",
+    label: "Empresa",
+    prefix: "Soy una empresa y quiero",
+    options: [
+      "un taller de Power Skills para mi equipo",
+      "un programa de innovación con desafíos reales",
+      "desarrollar una solución o software",
+      "un departamento de innovación externo",
+      "entrenar talento interno para innovar",
+    ],
+  },
+  {
+    key: "emprendedor",
+    label: "Emprendedor",
+    prefix: "Soy emprendedor y quiero",
+    options: ["validar mi idea", "construir mi MVP", "entrar a un programa de incubación"],
+  },
 ];
 
 function sendToWidget(text: string, tries = 0) {
@@ -36,6 +64,7 @@ function sendToWidget(text: string, tries = 0) {
 
 export function HeroChat() {
   const [text, setText] = useState("");
+  const [profile, setProfile] = useState<Profile | null>(null);
 
   function submit(value: string) {
     const v = value.trim();
@@ -89,17 +118,39 @@ export function HeroChat() {
           <ArrowUp size={18} />
         </button>
       </form>
-      <div className="flex flex-wrap gap-2">
-        {suggestions.map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => submit(s)}
-            className="rounded-full border border-border px-3 py-1.5 text-left text-sm text-muted-foreground transition hover:border-cian hover:text-foreground"
-          >
-            {s}
-          </button>
-        ))}
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="¿Quién eres?">
+          <span className="text-sm text-muted-foreground">Soy:</span>
+          {profiles.map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              aria-pressed={profile?.key === p.key}
+              onClick={() => setProfile(profile?.key === p.key ? null : p)}
+              className={
+                profile?.key === p.key
+                  ? "rounded-full bg-noche px-3 py-1.5 text-sm font-medium text-white"
+                  : "rounded-full border border-border px-3 py-1.5 text-sm transition hover:border-cian"
+              }
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+        {profile && (
+          <div className="flex flex-wrap gap-2">
+            {profile.options.map((o) => (
+              <button
+                key={o}
+                type="button"
+                onClick={() => submit(`${profile.prefix} ${o}.`)}
+                className="rounded-full border border-cian/40 bg-cian/5 px-3 py-1.5 text-left text-sm transition hover:border-cian hover:bg-cian/10"
+              >
+                {o.charAt(0).toUpperCase() + o.slice(1)}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <p className="text-xs text-muted-foreground">Respuesta inmediata con IA · disponible 24/7</p>
     </div>
