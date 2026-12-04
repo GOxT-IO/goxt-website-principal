@@ -233,6 +233,7 @@ export const ventures: Venture[] = [
     category: "Empleabilidad · Costa Rica",
     text: "Portal de empleo y ferias gratuitas que conectan a estudiantes y jóvenes profesionales con empresas.",
     url: "https://prohabla.org",
+    image: "/assets/vl/prohabla.jpg",
   },
   {
     name: "NODO OMCPL",
@@ -241,6 +242,7 @@ export const ventures: Venture[] = [
     category: "Innovación logística",
     text: "Centro de innovación que conecta desafíos logísticos con soluciones para Latinoamérica.",
     url: "https://nodoomcpl.org",
+    image: "/assets/vl/nodo.jpg",
   },
   {
     name: "Respira",
@@ -249,6 +251,7 @@ export const ventures: Venture[] = [
     category: "Bienestar",
     text: "Terapias complementarias y bienestar para personas, colegios y empresas, presencial y online.",
     url: "https://respira.soy",
+    image: "/assets/vl/respira.jpg",
   },
   {
     name: "ContaFácil",
@@ -268,6 +271,25 @@ export const ventures: Venture[] = [
     url: "",
     image: "/assets/vl/radar.jpg",
   },
+  {
+    name: "Espacio Violeta",
+    kind: "proyecto",
+    phase: 2,
+    category: "Bienestar · Talca",
+    text: "Centro de medicina complementaria con sesiones, cursos y programas de autocuidado para personas, comunidades e instituciones.",
+    url: "https://espaciovioleta.cl",
+    image: "/assets/vl/espacio-violeta.jpg",
+  },
+];
+
+// Instituciones donde ya ejecutamos programas de emprendimiento (Rodrigo autorizó nombrarlas el 4-dic-2026).
+export const programInstitutions: { name: string; place: string; text: string; image?: string }[] = [
+  { name: "Universidad Autónoma de Chile", place: "Chile", text: "Programa de innovación y emprendimiento con estudiantes de pregrado." },
+  { name: "UDLA", place: "Chile", text: "Talleres, mentoría y Pitch Day: de observar un problema a validar el primer MVP.", image: "/assets/vl/programas/udla.jpg" },
+  { name: "Tecnológico de Piedras Negras", place: "México", text: "Implementación de Power Skills junto al Centro de Innovación NODO OMCPL." },
+  { name: "Universidad de Valparaíso", place: "Chile", text: "Programa con estudiantes de Negocios Internacionales." },
+  { name: "UNAD", place: "Colombia", text: "Sesiones de Power Skills con estudiantes de la Universidad Nacional Abierta y a Distancia.", image: "/assets/vl/programas/unad.jpg" },
+  { name: "NODO OMCPL", place: "México · España", text: "Power Skills para 300 estudiantes y profesionales en Coahuila, y la red llevada al Foro Mundial de Valenciaport.", image: "/assets/vl/programas/nodo.jpg" },
 ];
 
 // Colaboraciones internacionales (no son ventures incubados).
@@ -277,6 +299,7 @@ export const collaborations = [
     category: "Colaboración global · Logística preventiva",
     text: "Observatorio Mundial de Logística Preventiva: monitorea eventos en el mundo y alerta cuando pueden afectar puertos, aeropuertos y ciudades de los que depende una operación.",
     url: "https://wplo.org",
+    image: "/assets/vl/wplo.jpg",
   },
 ];
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { segments, pillars, methodSteps, ventures, collaborations, phases, networkGroups, type Segment, type Venture } from "@/lib/venture-lab";
+import { segments, pillars, methodSteps, ventures, collaborations, programInstitutions, phases, networkGroups, type Segment, type Venture } from "@/lib/venture-lab";
 import { CtaLink, Eyebrow, PageHero, Section, SectionHeading, FinalCta } from "./primitives";
 import MethodCycle from "./method-cycle";
 import { KpiGraphic, NetworkGraphic, NetworkLegend, PhasesGraphic, ProgramGraphic } from "./illustrations";
@@ -181,7 +181,7 @@ export function PortfolioList() {
           </div>
         </a>
       ))}
-      <div className="flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 lg:col-span-1">
+      <div className={`flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 ${["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"][ventures.length % 3]}`}>
         <span className="text-xl font-medium tracking-tight">Y otros más en fase de idea</span>
         <span className="text-muted-foreground">Nuevos proyectos que hoy se están gestando dentro del lab.</span>
       </div>
@@ -191,17 +191,30 @@ export function PortfolioList() {
           href={c.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-noche p-6 text-white transition duration-300 hover:-translate-y-1 sm:col-span-2 md:p-8 lg:col-span-3"
+          className="group relative grid overflow-hidden rounded-2xl bg-noche text-white transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-3 lg:grid-cols-2"
           style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)", backgroundSize: "20px 20px" }}
         >
-          <div className="flex items-start justify-between gap-4">
-            <span className="text-xs font-medium uppercase tracking-[0.14em] text-ambar">Colaboramos en el mundo</span>
-            <ArrowUpRight size={18} className="shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <div className="flex flex-col gap-4 p-6 md:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-ambar">Colaboramos en el mundo</span>
+              <ArrowUpRight size={18} className="shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </div>
+            <span className="text-4xl font-medium tracking-[-0.03em]">{c.name}</span>
+            <span className="text-sm text-white/60">{c.category}</span>
+            <p className="max-w-xl text-white/80">{c.text}</p>
+            <span className="mt-auto text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(c.url)}</span>
           </div>
-          <span className="text-4xl font-medium tracking-[-0.03em]">{c.name}</span>
-          <span className="text-sm text-white/60">{c.category}</span>
-          <p className="max-w-xl text-white/80">{c.text}</p>
-          <span className="mt-auto text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(c.url)}</span>
+          {c.image && (
+            <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[320px]">
+              <Image
+                src={c.image}
+                alt={`Captura de ${c.name}`}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover object-left-top transition duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+          )}
         </a>
       ))}
     </div>
@@ -352,6 +365,8 @@ export function SegmentPage({ segment }: { segment: Segment }) {
         </div>
       </Section>
 
+      {segment.slug === "instituciones" && <ProgramInstitutions />}
+
       <Section className="bg-muted">
         <div className="grid gap-12 md:grid-cols-2">
           <div className="flex flex-col gap-5">
@@ -400,4 +415,45 @@ function segmentNoun(slug: Segment["slug"]) {
   if (slug === "instituciones") return "una institución";
   if (slug === "empresas") return "una empresa";
   return "emprendedor";
+}
+
+export function ProgramInstitutions() {
+  return (
+    <Section className="pt-0 md:pt-0">
+      <SectionHeading
+        eyebrow="Dónde ya lo hicimos"
+        title="Programas de emprendimiento en Chile, México y Colombia"
+        lead="Universidades, institutos y centros de innovación que ya trabajan con el método del lab."
+      />
+      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {programInstitutions.map((p) => (
+          <figure key={p.name} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="relative aspect-[16/10] overflow-hidden bg-noche">
+              {p.image ? (
+                <Image
+                  src={p.image}
+                  alt={`Programa de emprendimiento con ${p.name}`}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div
+                  className="flex h-full items-end p-6"
+                  style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)", backgroundSize: "20px 20px" }}
+                >
+                  <span className="text-2xl font-medium tracking-[-0.02em] text-white">{p.name}</span>
+                </div>
+              )}
+            </div>
+            <figcaption className="flex flex-col gap-2 p-6">
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-cian">{p.place}</span>
+              <span className="text-xl font-medium tracking-tight">{p.name}</span>
+              <span className="text-muted-foreground">{p.text}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Section>
+  );
 }
