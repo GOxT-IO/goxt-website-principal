@@ -181,13 +181,17 @@ export function PortfolioList() {
           </div>
         </a>
       ))}
+      <div className="flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 lg:col-span-1">
+        <span className="text-xl font-medium tracking-tight">Y otros más en fase de idea</span>
+        <span className="text-muted-foreground">Nuevos proyectos que hoy se están gestando dentro del lab.</span>
+      </div>
       {collaborations.map((c) => (
         <a
           key={c.name}
           href={c.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-noche p-6 text-white transition duration-300 hover:-translate-y-1 sm:col-span-2 md:p-8"
+          className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-noche p-6 text-white transition duration-300 hover:-translate-y-1 sm:col-span-2 md:p-8 lg:col-span-3"
           style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)", backgroundSize: "20px 20px" }}
         >
           <div className="flex items-start justify-between gap-4">
@@ -200,10 +204,6 @@ export function PortfolioList() {
           <span className="mt-auto text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(c.url)}</span>
         </a>
       ))}
-      <div className="flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 lg:col-span-3">
-        <span className="text-xl font-medium tracking-tight">Y otros más en fase de idea</span>
-        <span className="text-muted-foreground">Nuevos proyectos que hoy se están gestando dentro del lab.</span>
-      </div>
     </div>
   );
 }
