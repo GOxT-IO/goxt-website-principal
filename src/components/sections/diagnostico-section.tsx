@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Field, FieldGroup, FieldLabel, FieldError } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
-const CALENDAR_URL = "https://calendar.app.google/1nbeEzv7YSstAzQL8";
+const CALENDAR_URL = "https://calendar.app.google/czmqWEWSdsDPGv9VA";
 
 const SERVICES = [
   { value: "Power Skills", label: "Un programa para mi institución" },

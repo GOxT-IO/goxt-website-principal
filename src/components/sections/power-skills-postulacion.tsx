@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 const PhoneInput = dynamic(() => import("@/components/ui/phone-input").then((m) => m.PhoneInput), { ssr: false });
 
-const CALENDAR_URL = "https://calendar.app.google/1nbeEzv7YSstAzQL8";
+const CALENDAR_URL = "https://calendar.app.google/czmqWEWSdsDPGv9VA";
 
 const MODALIDADES = [
   { value: "Educativo",   label: "Educativo" },
