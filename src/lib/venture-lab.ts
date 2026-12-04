@@ -251,6 +251,7 @@ export const ventures: Venture[] = [
     category: "Bienestar",
     text: "Terapias complementarias y bienestar para personas, colegios y empresas, presencial y online.",
     url: "https://respira.soy",
+    image: "/assets/vl/respira.jpg",
   },
   {
     name: "ContaFácil",
