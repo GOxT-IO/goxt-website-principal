@@ -259,6 +259,15 @@ export const ventures: Venture[] = [
     url: "",
     image: "/assets/vl/contafacil.jpg",
   },
+  {
+    name: "Radar de licitaciones",
+    kind: "startup",
+    phase: 2,
+    category: "Inteligencia comercial · Mercado Público",
+    text: "Monitorea licitaciones y compras ágiles, y alerta con IA las oportunidades que calzan con tu negocio antes de que cierren.",
+    url: "",
+    image: "/assets/vl/radar.jpg",
+  },
 ];
 
 // Colaboraciones internacionales (no son ventures incubados).
