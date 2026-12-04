@@ -82,10 +82,11 @@ export const segments: Segment[] = [
       "Proveedores de software que no entienden el negocio",
     ],
     offer: [
-      { name: "Venture building corporativo", detail: "Diagnóstico, validación, MVP y lanzamiento de nuevas líneas de negocio." },
-      { name: "Desarrollo a medida", detail: "Plataformas, integraciones, automatización e IA aplicadas a tu operación." },
-      { name: "Soluciones del portafolio", detail: "NETGROW, CARGO o BI cuando calzan con tu desafío, listas para usar en días, no meses." },
-      { name: "Intraemprendimiento", detail: "Programas Power Skills aplicados a los desafíos de tu propia empresa." },
+      { name: "Talleres de Power Skills", detail: "Capacitación en habilidades de innovación y emprendimiento para tus equipos, sobre sus desafíos reales." },
+      { name: "Programa de innovación", detail: "Desafíos de tu empresa trabajados con método: diagnóstico, validación, prototipo y piloto." },
+      { name: "Desarrollo de soluciones", detail: "Software, integraciones, automatización e IA para resolver tus desafíos, o soluciones del portafolio cuando calzan." },
+      { name: "Departamento de innovación externo", detail: "GOXT opera tu innovación todo el año: cartera de desafíos, MVP, pilotos y resultados." },
+      { name: "Entrenar talento interno", detail: "Formamos a tus intraemprendedores para que la innovación quede instalada en la empresa." },
     ],
     gains: [
       "Nuevos ingresos y eficiencia medible",
