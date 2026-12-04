@@ -3,6 +3,7 @@ import { defaultOgImages } from "@/lib/metadata";
 import PageShell from "@/components/venture-lab/page-shell";
 import { PhaseLegend, PortfolioList } from "@/components/venture-lab/blocks";
 import { FinalCta, PageHero, Section } from "@/components/venture-lab/primitives";
+import { Brand } from "@/components/venture-lab/brand";
 
 const description =
   "Startups y proyectos incubados en GOXT Venture Lab, clasificados por fase: NETGROW, CARGO, BI, Prohabla, NODO OMCPL, Respira y más.";
@@ -19,7 +20,7 @@ export default function PortafolioPage() {
       <PageHero
         eyebrow="Portafolio"
         title="Ideas que ya son producto"
-        lead="Startups y proyectos incubados en GOXT Venture Lab. Cada uno tiene su propia marca y su propia web, donde encuentras sus precios y cómo empezar a usarlo."
+        lead={<>Startups y proyectos incubados en <Brand />. Cada uno tiene su propia marca y su propia web, donde encuentras sus precios y cómo empezar a usarlo.</>}
       />
       <Section className="pt-0 md:pt-0">
         <PhaseLegend />

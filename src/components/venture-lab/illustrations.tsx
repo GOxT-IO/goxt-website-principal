@@ -90,7 +90,8 @@ export function HeroGraphic() {
       <circle cx={cx} cy={cy} r="46" fill="none" stroke={CIAN} strokeOpacity="0.3" />
       <circle cx={cx} cy={cy} r="28" fill="none" stroke={CIAN} strokeOpacity="0.6" />
       <circle cx={cx} cy={cy} r="11" fill={CIAN} />
-      <text x={cx} y={cy + 76} textAnchor="middle" fill="#ffffff" fontSize="15" fontWeight="500">GOXT Venture Lab</text>
+      <image href="/assets/brand/goxt-isotipo-blanco.svg" x={cx - 74} y={cy + 63} width="17" height="16" />
+      <text x={cx - 52} y={cy + 76} fill="#ffffff" fontSize="15" fontWeight="500">GOXT Venture Lab</text>
       <text x={cx} y={cy + 96} textAnchor="middle" fill="#ffffff" fillOpacity="0.55" fontSize="13">consultoría · tecnología · redes</text>
 
       {/* resultados */}

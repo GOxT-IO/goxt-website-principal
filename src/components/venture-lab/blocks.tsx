@@ -4,6 +4,7 @@ import { segments, pillars, methodSteps, ventures, collaborations, programInstit
 import { CtaLink, Eyebrow, PageHero, Section, SectionHeading, FinalCta } from "./primitives";
 import MethodCycle from "./method-cycle";
 import { KpiGraphic, NetworkGraphic, NetworkLegend, PhasesGraphic, ProgramGraphic } from "./illustrations";
+import { Brand } from "@/components/venture-lab/brand";
 
 const segmentGraphics: Record<Segment["slug"], () => React.ReactElement> = {
   instituciones: ProgramGraphic,
@@ -44,7 +45,7 @@ export function Pillars() {
     <section className="bg-noche text-white">
       <div className="mx-auto max-w-6xl px-5 md:px-8 py-24 md:py-36">
         <div className="flex max-w-3xl flex-col gap-4">
-          <p className="text-sm text-white/55">Por qué GOXT Venture Lab</p>
+          <p className="text-sm text-white/55">Por qué <Brand /></p>
           <h2 className="text-3xl md:text-[44px] md:leading-[1.1] font-medium tracking-[-0.02em] text-balance">
             Un socio que se arremanga
           </h2>
@@ -141,7 +142,7 @@ export function PortfolioList() {
         >
           <div className="flex flex-col gap-4 p-6 md:p-8">
             <div className="flex items-start justify-between gap-4">
-              <span className="text-xs font-medium uppercase tracking-[0.14em] text-ambar">Startup mundial apoyada por GOXT Venture Lab</span>
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-ambar">Startup mundial apoyada por <Brand /></span>
               <ArrowUpRight size={18} className="shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </div>
             <span className="text-4xl font-medium tracking-[-0.03em]">{c.name}</span>
