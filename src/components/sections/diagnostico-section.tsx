@@ -55,7 +55,7 @@ export default function DiagnosticoSection() {
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", company: "", service: serviceParam, challenge: "" },
+    defaultValues: { name: "", email: "", company: "", service: serviceParam, challenge: searchParams.get("mensaje") ?? "" },
   });
 
   const serviceVal = watch("service");

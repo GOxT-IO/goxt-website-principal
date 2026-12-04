@@ -130,6 +130,38 @@ const domain = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "
 export function PortfolioList() {
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {collaborations.map((c) => (
+        <a
+          key={c.name}
+          href={c.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative grid overflow-hidden rounded-2xl bg-noche text-white transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-3 lg:grid-cols-2"
+          style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)", backgroundSize: "20px 20px" }}
+        >
+          <div className="flex flex-col gap-4 p-6 md:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-ambar">Startup mundial apoyada por GOXT Venture Lab</span>
+              <ArrowUpRight size={18} className="shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </div>
+            <span className="text-4xl font-medium tracking-[-0.03em]">{c.name}</span>
+            <span className="text-sm text-white/60">{c.category}</span>
+            <p className="max-w-xl text-white/80">{c.text}</p>
+            <span className="mt-auto text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(c.url)}</span>
+          </div>
+          {c.image && (
+            <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[320px]">
+              <Image
+                src={c.image}
+                alt={`Captura de ${c.name}`}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover object-left-top transition duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+          )}
+        </a>
+      ))}
       {ventures.map((v) => (
         <a
           key={v.name}
@@ -185,38 +217,6 @@ export function PortfolioList() {
         <span className="text-xl font-medium tracking-tight">Y otros más en fase de idea</span>
         <span className="text-muted-foreground">Nuevos proyectos que hoy se están gestando dentro del lab.</span>
       </div>
-      {collaborations.map((c) => (
-        <a
-          key={c.name}
-          href={c.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative grid overflow-hidden rounded-2xl bg-noche text-white transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-3 lg:grid-cols-2"
-          style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)", backgroundSize: "20px 20px" }}
-        >
-          <div className="flex flex-col gap-4 p-6 md:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <span className="text-xs font-medium uppercase tracking-[0.14em] text-ambar">Colaboramos en el mundo</span>
-              <ArrowUpRight size={18} className="shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </div>
-            <span className="text-4xl font-medium tracking-[-0.03em]">{c.name}</span>
-            <span className="text-sm text-white/60">{c.category}</span>
-            <p className="max-w-xl text-white/80">{c.text}</p>
-            <span className="mt-auto text-sm font-medium text-cian underline-offset-4 group-hover:underline">{domain(c.url)}</span>
-          </div>
-          {c.image && (
-            <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[320px]">
-              <Image
-                src={c.image}
-                alt={`Captura de ${c.name}`}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover object-left-top transition duration-700 group-hover:scale-[1.03]"
-              />
-            </div>
-          )}
-        </a>
-      ))}
     </div>
   );
 }

@@ -28,6 +28,7 @@ const navItems = [
   { title: "Método", href: "/metodo" },
   { title: "Portafolio", href: "/portafolio" },
   { title: "Red", href: "/red" },
+  { title: "Blog", href: "/blog" },
 ];
 
 const DEMO_URL = "/diagnostico";

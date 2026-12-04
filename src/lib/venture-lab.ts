@@ -292,11 +292,11 @@ export const programInstitutions: { name: string; place: string; text: string; i
   { name: "NODO OMCPL", place: "México · España", text: "Power Skills para 300 estudiantes y profesionales en Coahuila, y la red llevada al Foro Mundial de Valenciaport.", image: "/assets/vl/programas/nodo.jpg" },
 ];
 
-// Colaboraciones internacionales (no son ventures incubados).
+// Startup mundial apoyada por el lab; se destaca al inicio del portafolio.
 export const collaborations = [
   {
     name: "WPLO",
-    category: "Colaboración global · Logística preventiva",
+    category: "Logística preventiva · Presencia global",
     text: "Observatorio Mundial de Logística Preventiva: monitorea eventos en el mundo y alerta cuando pueden afectar puertos, aeropuertos y ciudades de los que depende una operación.",
     url: "https://wplo.org",
     image: "/assets/vl/wplo.jpg",
