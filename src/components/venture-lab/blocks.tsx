@@ -181,7 +181,7 @@ export function PortfolioList() {
           </div>
         </a>
       ))}
-      <div className="flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 lg:col-span-1">
+      <div className={`flex flex-col justify-end gap-3 rounded-2xl border border-dashed border-border p-6 sm:col-span-2 ${["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"][ventures.length % 3]}`}>
         <span className="text-xl font-medium tracking-tight">Y otros más en fase de idea</span>
         <span className="text-muted-foreground">Nuevos proyectos que hoy se están gestando dentro del lab.</span>
       </div>
