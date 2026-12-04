@@ -289,6 +289,7 @@ export const collaborations = [
     category: "Colaboración global · Logística preventiva",
     text: "Observatorio Mundial de Logística Preventiva: monitorea eventos en el mundo y alerta cuando pueden afectar puertos, aeropuertos y ciudades de los que depende una operación.",
     url: "https://wplo.org",
+    image: "/assets/vl/wplo.jpg",
   },
 ];
 
