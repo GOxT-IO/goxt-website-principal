@@ -3,6 +3,7 @@ import PageShell from "@/components/venture-lab/page-shell";
 import HomeHero from "@/components/venture-lab/home-hero";
 import { Pillars, MethodPreview, PortfolioPreview, OpenLabBanner } from "@/components/venture-lab/blocks";
 import { FinalCta } from "@/components/venture-lab/primitives";
+import { BlogPreview } from "@/components/venture-lab/blog-preview";
 import { defaultOgImages } from "@/lib/metadata";
 
 const title = "GOXT Venture Lab | Del desafío al resultado";
@@ -23,6 +24,7 @@ export default function Home() {
       <MethodPreview />
       <PortfolioPreview />
       <OpenLabBanner />
+      <BlogPreview />
       <FinalCta />
     </PageShell>
   );
