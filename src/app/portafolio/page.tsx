@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultOgImages } from "@/lib/metadata";
 import PageShell from "@/components/venture-lab/page-shell";
 import { PhaseLegend, PortfolioList } from "@/components/venture-lab/blocks";
 import { FinalCta, PageHero, Section } from "@/components/venture-lab/primitives";
@@ -9,7 +10,7 @@ const description =
 export const metadata: Metadata = {
   title: "Portafolio",
   description,
-  openGraph: { title: "Portafolio | GOXT Venture Lab", description, url: "https://goxt.io/portafolio" },
+  openGraph: { title: "Portafolio | GOXT Venture Lab", description, url: "https://goxt.io/portafolio", images: defaultOgImages },
 };
 
 export default function PortafolioPage() {

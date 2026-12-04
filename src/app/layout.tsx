@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "GOXT Venture Lab | Del desafío al resultado",
     description: "Consultoría, desarrollo tecnológico, formación y redes en un solo equipo.",
-    images: ["/assets/favicon-source.png"],
+    images: defaultOgImages,
   },
   robots: {
     index: true,

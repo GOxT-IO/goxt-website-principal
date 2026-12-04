@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultOgImages } from "@/lib/metadata";
 import PageShell from "@/components/venture-lab/page-shell";
 import { MethodSteps } from "@/components/venture-lab/blocks";
 import MethodCycle from "@/components/venture-lab/method-cycle";
@@ -10,7 +11,7 @@ const description =
 export const metadata: Metadata = {
   title: "Cómo trabajamos",
   description,
-  openGraph: { title: "Cómo trabajamos | GOXT Venture Lab", description, url: "https://goxt.io/metodo" },
+  openGraph: { title: "Cómo trabajamos | GOXT Venture Lab", description, url: "https://goxt.io/metodo", images: defaultOgImages },
 };
 
 const principles = [
