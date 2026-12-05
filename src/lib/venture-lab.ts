@@ -278,7 +278,7 @@ export const ventures: Venture[] = [
 export const programInstitutions: { name: string; place: string; text: string; image?: string }[] = [
   { name: "Universidad Autónoma de Chile", place: "Chile", text: "Programa de innovación y emprendimiento con estudiantes de pregrado." },
   { name: "UDLA", place: "Chile", text: "Talleres, mentoría y Pitch Day: de observar un problema a validar el primer MVP.", image: "/assets/vl/programas/udla.jpg" },
-  { name: "Tecnológico de Piedras Negras", place: "México", text: "Implementación de Power Skills junto al Centro de Innovación NODO OMCPL." },
+  { name: "Tecnológico de Piedras Negras", place: "México", text: "Implementación de Power Skills junto al Centro de Innovación NODO OMCPL.", image: "/assets/vl/programas/piedras-negras.jpg" },
   { name: "Universidad de Valparaíso", place: "Chile", text: "Programa con estudiantes de Negocios Internacionales." },
   { name: "UNAD", place: "Colombia", text: "Sesiones de Power Skills con estudiantes de la Universidad Nacional Abierta y a Distancia.", image: "/assets/vl/programas/unad.jpg" },
   { name: "NODO OMCPL", place: "México · España", text: "Power Skills para 300 estudiantes y profesionales en Coahuila, y la red llevada al Foro Mundial de Valenciaport.", image: "/assets/vl/programas/nodo.jpg" },
