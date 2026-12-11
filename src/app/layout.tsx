@@ -66,6 +66,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Analítica NETGROW */}
+        <script src="https://api-crm.goxt.io/api/analytics/3df9d1fe35b93fc116d6faeea2620671c07a4c18/t.js" async />
+      </head>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
