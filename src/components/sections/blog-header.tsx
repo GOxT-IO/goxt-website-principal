@@ -12,7 +12,7 @@ export default function BlogHeader() {
           {/* Columna izquierda: contenido */}
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4">
-              <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit">
+              <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit max-w-full whitespace-normal text-left">
                 Blog de GOxT
               </Badge>
               <h1 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">

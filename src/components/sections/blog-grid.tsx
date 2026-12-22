@@ -45,7 +45,7 @@ export default async function BlogGrid() {
 
         {/* Header */}
         <div className="flex flex-col gap-4 mb-12">
-          <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit">
+          <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit max-w-full whitespace-normal text-left">
             Novedades GOxT
           </Badge>
           <h2 className="text-4xl md:text-5xl font-medium tracking-tight">

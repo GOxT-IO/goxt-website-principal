@@ -12,7 +12,7 @@ export default function PowerSkillsEcosistemaStats() {
     <section className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto sm:px-16 px-4">
         <div className="flex flex-col gap-4">
-          <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit">
+          <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit max-w-full whitespace-normal text-left">
             Ecosistema
           </Badge>
           <h2 className="text-3xl md:text-4xl font-medium tracking-tight">

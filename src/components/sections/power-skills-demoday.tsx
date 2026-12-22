@@ -26,7 +26,7 @@ export default function PowerSkillsDemoDay() {
           transition={{ duration: 1, delay: 0.2, ease: "easeInOut" }}
           className="flex flex-col gap-3"
         >
-          <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit">
+          <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit max-w-full whitespace-normal text-left">
             Demo Day
           </Badge>
           <h2 className="sm:text-5xl text-xl leading-none font-medium">
