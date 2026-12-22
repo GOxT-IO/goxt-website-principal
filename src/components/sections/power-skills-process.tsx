@@ -39,7 +39,7 @@ export default function PowerSkillsProcess() {
 
           {/* Columna izquierda sticky */}
           <div className="top-28 col-span-2 h-fit space-y-4 py-8 lg:sticky">
-            <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit">
+            <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit max-w-full whitespace-normal text-left">
               Metodología
             </Badge>
             <h2 className="text-4xl font-semibold lg:text-5xl tracking-tight leading-tight">

@@ -35,7 +35,7 @@ export default function PowerSkillsModalidades() {
     <section className="py-16 md:py-24">
       <div className="max-w-5xl mx-auto sm:px-16 px-4">
         <div className="flex flex-col gap-3 text-center items-center mb-12">
-          <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit">
+          <Badge className="text-sm h-auto py-1 px-3 border-0 w-fit max-w-full whitespace-normal text-left">
             Modalidades
           </Badge>
           <h2 className="text-balance text-4xl font-semibold lg:text-5xl">

@@ -78,7 +78,7 @@ const Footer = () => {
     <footer className="border-t border-border py-10">
       <div className="max-w-6xl px-5 md:px-8 mx-auto">
         <div className="flex flex-col gap-6 sm:gap-12">
-          <div className="grid gap-6 rounded-3xl bg-noche p-8 text-white md:grid-cols-2 md:items-center md:p-12">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-6 rounded-3xl bg-noche p-6 text-white sm:p-8 md:grid-cols-2 md:items-center md:p-12">
             <div className="flex flex-col gap-2">
               <p className="text-2xl font-medium tracking-[-0.02em] md:text-3xl">Newsletter del Venture Lab</p>
               <p className="text-white/70">Desafíos reales, aprendizajes de los proyectos y convocatorias abiertas, una vez al mes.</p>

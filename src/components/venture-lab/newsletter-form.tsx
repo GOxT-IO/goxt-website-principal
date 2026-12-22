@@ -36,7 +36,7 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
 
   return (
     <form onSubmit={onSubmit} className="flex w-full max-w-md flex-col gap-2">
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2 min-[400px]:flex-row">
         <label htmlFor="newsletter-email" className="sr-only">
           Correo electrónico
         </label>
